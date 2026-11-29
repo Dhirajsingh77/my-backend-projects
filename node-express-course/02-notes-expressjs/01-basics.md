@@ -12,7 +12,7 @@
 
 ### Basic Syntax
 ```bash
-npm install express
+npm install express@5
 ```
 
 ### Example
@@ -59,7 +59,8 @@ app.get("/about", (req, res) => {
 ```
 
 ### My Mistakes
-- None recorded yet.
+- Used `/info/api` instead of the required `/api/info`.
+- Called `app.get()` without a route path when trying to register a 404 handler.
 
 ## 3. Request Object (req)
 
@@ -116,7 +117,9 @@ app.get("/user", (req, res) => {
 ```
 
 ### My Mistakes
-- None recorded yet.
+- Used `res.send(JSON.stringify(products))` instead of `res.json(products)`; the string response defaults to HTML.
+- Used an incorrect closing HTML heading tag (`<h1>` instead of `</h1>`).
+- In a native Node.js API, called `res.end()` twice for one request. Send only one completed response.
 
 ## 5. Route Parameters
 
@@ -258,7 +261,7 @@ app.use(express.static(path.join(__dirname, "public")));
 - Files inside `public` become accessible through their URLs.
 
 ### My Mistakes
-- None recorded yet.
+- Initially put `public/` outside the folder containing `index.js`, so the resolved static path was incorrect. See [static files notes](02-static-files.md).
 
 ## 10. HTTP Status Codes
 
@@ -291,7 +294,7 @@ app.get("/user", (req, res) => {
 - `500` → Internal Server Error
 
 ### My Mistakes
-- None recorded yet.
+- Omitted the 404 status code in the static website fallback.
 
 ## 11. Express Router
 
@@ -396,4 +399,5 @@ app.use((req, res) => {
 - Register the 404 middleware after all valid routes.
 
 ### My Mistakes
-- None recorded yet.
+- Used `app.get()` without a route path instead of `app.use()` for unmatched requests.
+- Used `app.get("err", ...)` instead of a catch-all fallback and omitted the 404 status.
