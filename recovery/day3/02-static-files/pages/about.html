@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Demo</title>
+</head>
+<body>
+    <h2>Results</h2>
+    <ul id="output"></ul>
+
+    <script>
+        const items = ["Variables", "Functions", "Loops", "DOM Updates"];
+        const list = document.getElementById("output");
+
+        items.forEach((topic) => {
+            const li = document.createElement("li");
+            li.textContent = `Learned: ${topic}`;
+            list.appendChild(li);
+        });
+    </script>
+</body>
+</html>
