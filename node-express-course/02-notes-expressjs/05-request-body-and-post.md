@@ -20,7 +20,8 @@ server.post('/users', (req, res) => {
 });
 ```
 
-**My mistakes:** None recorded yet.
+**My mistakes:**
+- Initially destructured `req.body` without a fallback for missing input.
 
 ## 2. JSON middleware (`express.json()`)
 
@@ -61,7 +62,11 @@ server.post('/users', (req, res) => {
 });
 ```
 
-**My mistakes:** None recorded yet.
+**My mistakes:**
+- Used nonexistent `isempty()` and quoted variable names as literal strings.
+- Used `&&` rather than `||` to reject invalid input; called `.trim()` on potentially non-string values and checked the wrong variable for category.
+- Used array length instead of the required maximum ID plus one; misplaced parentheses and did not use the computed ID.
+- Returned the entire collection instead of the newly created object.
 
 ## 4. Testing JSON POST with curl
 
