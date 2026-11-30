@@ -18,7 +18,9 @@ app.get('/products/:id', (req, res) => {
 });
 ```
 
-**My mistakes:** None recorded yet.
+**My mistakes:**
+- Removed the previously correct `/:id` endpoint while adding query filtering.
+- Put query filtering on `/api/products/:id` instead of `/api/products`.
 
 ## 2. Query parameters (`req.query`)
 
@@ -41,7 +43,12 @@ app.get('/products', (req, res) => {
 });
 ```
 
-**My mistakes:** None recorded yet.
+**My mistakes:**
+- Used `app` after declaring `server`.
+- Declared duplicate GET routes for the same path; the first response prevented the second handler from running.
+- Tried to send multiple responses for one request.
+- Used `p.maxPrice` instead of `p.price` and initially compared prices with equality instead of `<=`.
+- Fixed combined filtering by reassigning `result = result.filter(...)` for each provided parameter and responding once.
 
 ## 3. Parameter validation
 
