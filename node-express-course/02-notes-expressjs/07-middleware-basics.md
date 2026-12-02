@@ -16,7 +16,7 @@ app.use((req, res, next) => {
 });
 ```
 
-**My mistakes:** None recorded yet.
+**My mistakes:** Initially encountered `req.method is not a function` while running an older version of the server; restarted to load corrected code. Later used `req.body()` instead of the property `req.body`.
 
 ## 2. next()
 
@@ -37,7 +37,7 @@ app.get('/api/info', (req, res) => {
 });
 ```
 
-**My mistakes:** None recorded yet.
+**My mistakes:** Initially described a middleware with neither `next()` nor a response as an immediate failure; the request actually remains pending.
 
 ## 3. Middleware execution order
 
@@ -54,7 +54,7 @@ app.get('/api/info', (req, res) => res.json({ status: 'ok' }));
 app.use((req, res) => res.status(404).json({ message: 'Page not found' }));
 ```
 
-**My mistakes:** None recorded for middleware ordering yet.
+**My mistakes:** Initially expected a logger registered after a response-sending route to execute; verified that it does not. Confused function declaration order with route registration order. Forgot to register `express.json()` before a validation route.
 
 ## 4. Ending the request
 
@@ -75,3 +75,40 @@ app.use((req, res, next) => {
 ```
 
 **My mistakes:** None recorded yet.
+
+## 5. Route-level middleware
+
+**What:** Middleware registered as a callback for a particular route.
+
+**Why:** Apply shared logic only to selected routes.
+
+**Syntax:** `app.get('/about', logger, timer, handler);`
+
+**Example:**
+```javascript
+app.get('/about', logger, (req, res) => res.send('About page'));
+```
+
+**My mistakes:** Registered only `timer` when the assignment required both `logger` and `timer`.
+
+## 6. Validation middleware
+
+**What:** Middleware that checks request data before a route processes it.
+
+**Why:** Keep validation separate from application logic.
+
+**Syntax:** Return an error response on invalid data; otherwise call `next()`.
+
+**Example:**
+```javascript
+app.use(express.json());
+const validateProduct = (req, res, next) => {
+    const { name, price } = req.body ?? {};
+    if (typeof name !== 'string' || !name.trim() || !Number.isFinite(price) || price <= 0) {
+        return res.status(400).json({ message: 'Invalid input' });
+    }
+    next();
+};
+```
+
+**My mistakes:** Used `Number.isInteger` for prices and initially accepted zero with `price < 0`. In Postman, selected raw Text instead of JSON, causing an unparsed body.
