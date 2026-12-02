@@ -16,7 +16,9 @@ const replacement = { id: item.id, name: 'Sketchbook', price: 150 };
 ```
 Return 200 on successful replacement, 400 for invalid fields and 404 for an unknown ID in this API.
 
-**My mistakes:** None recorded yet.
+**My mistakes:**
+- Used 400 for a missing item and later 404 for invalid input; use 404 for a missing resource and 400 for invalid fields.
+- Initially allowed zero price and decimal stock, then incorrectly required integer prices. Price must be a finite positive number; stock must be a nonnegative integer.
 
 ## 2. PATCH
 
@@ -33,7 +35,10 @@ const updated = { ...item, price: 150 };
 ```
 Validate supplied fields and do not allow changes to the ID.
 
-**My mistakes:** None recorded yet.
+**My mistakes:**
+- Required all fields rather than validating only supplied fields.
+- Forgot to check whether `find()` returned undefined.
+- Modified fields before validating the entire request; a later failure could leave partially modified data. Validate all fields before modifying any.
 
 ## 3. DELETE
 
@@ -50,4 +55,8 @@ const remaining = stationery.filter(item => item.id !== 2);
 ```
 Return 200 with a confirmation or 204 without a body; use 404 for an unknown ID in this practice API.
 
-**My mistakes:** None recorded yet.
+**My mistakes:**
+- Filtered into a new variable without updating the original array.
+- Used `const stationery = stationery.filter(...)`, causing a temporal dead zone error due to variable shadowing.
+- Forgot to handle missing IDs and initially used status 400 for successful deletion.
+- In Postman, left DELETE selected while trying to retrieve all items; the method and path must both match the route.
