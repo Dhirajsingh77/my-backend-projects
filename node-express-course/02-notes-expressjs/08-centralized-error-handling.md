@@ -17,7 +17,7 @@ app.use((err, req, res, next) => {
 });
 ```
 
-**My mistakes:** None recorded yet.
+**My mistakes:** Used `res.status(err.status)` without a fallback for errors that have no status. Corrected to default to 500.
 
 ## 2. next(err)
 
@@ -34,7 +34,7 @@ error.status = 404;
 return next(error);
 ```
 
-**My mistakes:** None recorded yet.
+**My mistakes:** Initially expected normal middleware to execute after an error response; learned that `next(err)` skips normal handlers. Omitted the `next` callback parameter in a route that called it, and forgot to assign status 400 to validation errors.
 
 ## 3. Synchronous and asynchronous errors
 
@@ -51,7 +51,7 @@ app.get('/example', (req, res) => {
 });
 ```
 
-**My mistakes:** None recorded yet.
+**My mistakes:** None recorded for throwing synchronous errors.
 
 ## 4. 404 fallback
 
@@ -70,4 +70,4 @@ app.use((req, res, next) => {
 });
 ```
 
-**My mistakes:** None recorded yet.
+**My mistakes:** Used a GET-only wildcard with no `next` parameter and status 400; replaced it with a final normal middleware forwarding status 404.
