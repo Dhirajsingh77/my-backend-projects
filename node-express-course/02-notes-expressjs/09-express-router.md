@@ -17,7 +17,7 @@ router.get('/', (req, res) => res.json([{ id: 1, title: 'JavaScript Basics' }]))
 module.exports = router;
 ```
 
-**My mistakes:** None recorded yet.
+**My mistakes:** Compared numeric dataset IDs with string `req.params.id`; fixed by converting with `Number()`.
 
 ## 2. Mounting a router
 
@@ -37,7 +37,7 @@ app.listen(8000);
 ```
 A router path `/` now matches `/api/books`, and `/:id` matches `/api/books/:id`.
 
-**My mistakes:** None recorded yet.
+**My mistakes:** None recorded for mounting routers.
 
 ## 3. Middleware and Router
 
@@ -56,4 +56,4 @@ router.use((req, res, next) => {
 ```
 Register JSON parsing before mounted routers and the app's fallback and error handler after them.
 
-**My mistakes:** None recorded yet.
+**My mistakes:** Calculated the HTTP error status but forgot `res.status(status)` and used an always-true condition instead of `status >= 500` in the main error handler.
